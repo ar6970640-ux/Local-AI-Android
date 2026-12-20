@@ -21,6 +21,14 @@ jobs:
       - name: Preparar proyecto
         run: |
           unzip -q LocalAI-Android-source.zip
+                    python3 - <<'PY'
+          from pathlib import Path
+          p = Path("LocalAI-Android/app/src/main/java/com/localai/mobile/MainActivity.kt")
+          s = p.read_text()
+          s = s.replace("import android.app.Activity", "import androidx.activity.ComponentActivity")
+          s = s.replace("class MainActivity : Activity()", "class MainActivity : ComponentActivity()")
+          p.write_text(s)
+          PY
           git clone --depth 1 https://github.com/ggml-org/llama.cpp.git LocalAI-Android/llama.cpp
 
       - name: Instalar Java
